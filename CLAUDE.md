@@ -154,7 +154,7 @@ CSR quote tool for portable restrooms. It is a separate single-file app at `rest
 ### Pricing Structure
 Each zone has pricing for multiple bin sizes:
 - **3 Yard**, **3 Yard w/ Wheels**, **9 Yard**, **10 Yard Clean** (inert materials), **10 Yard** (mixed trash), **16 Yard**, **25 Yard**, **40 Yard**
-- Two zone-specific bins: **12 Yard** (Avel zones only) and **10 Yard Mini** (Rent A Bin only). Bin lists are not uniform across zones — always read the zone's own `pricing` array.
+- Zone-specific bins: **12 Yard** (Avel zones only), **10 Yard Mini** (Rent A Bin only), and **20 Yard** (Monarch Zone 1 only, in place of 25 Yard). Bin lists are not uniform across zones — always read the zone's own `pricing` array. Docket `BIN_CONFIG` order places 20 Yard between 16 Yard and 25 Yard.
 - Each bin has: `cp` (contractor price), `ct` (contractor tons), `rp` (residential price), `rt` (residential tons), `days` (rental period), `xtra` (extra day fee), `over` (overload rate), `disc` (max discount)
 - `null` price = bin not available in that zone
 
@@ -233,6 +233,7 @@ Evelyn, Tais, Emely, Kevin, CJ, Luis, Felix, Yuly, Dory, John P., Dustin, Clint 
   proposed but not built.
 
 ## Recent Changes
+- **2026-12-14**: **Monarch Zone 1 — 25 Yard replaced by 20 Yard** (owner-approved). Monarch has no 25 yard dumpster. That zone's 25 Yard row is now **20 Yard** with the same values: `cp`/`rp` **$895**, `ct`/`rt` 2, days 8, xtra 40, `over` `$120/Ton`, `disc` 0. Zone note added: "Monarch has NO 25 yard, 20 yard only" (yellow notes banner, same as other outsourced notes). No other zone, price, tonnage, days, xtra, overweight, or discount changed. Docket export had no 20 yard category, so `BIN_CONFIG` gained one between 16 Yard and 25 Yard: name `D - 20 Yard Dumpster`, size 20, `overCol` 120, `xtraCol` 40, description copied from the 25 Yard text and labeled as a 20 yard dumpster. **New Docket product name** — Docket may need a matching product before import. The Monarch Zone 1 contractor and residential 25 Yard export rows are replaced by those 20 Yard rows. Every other Docket row is unchanged.
 - **2026-11-27**: **Avel Anaheim Zone 2 — 9 Yard now priced at $975** (owner-approved). `cp` and `rp` `null` → **$975**, the same price as that zone's 12 Yard. `ct`/`rt` stay 1, days 8, xtra 40, `over` `$150/Ton`, `disc` 0. Avel LA Zone 1 9 Yard stays **$905**. No other zone, price, tonnage, days, xtra, overweight, or discount changed. Docket export adds the Avel Anaheim Zone 2 9 Yard contractor and residential rows at client cost 975, Cost per Ton Over 150, and `$150/ton` in the description — the same Avel rewrite PR #3 already applied to 12 Yard. Every other Docket row is unchanged.
 - **2026-11-18**: Construction restroom rates follow the price book (28-day Unit + Delivery & Set-Up + Service Fee). Standard first 28 days is `$10 + $99 + $158.40 = $267.40`. Each added 28 days stays `$10 + $158.98 = $168.98`. Events prices are still samples. `samplePrices` is per mode.
 - **2026-11-18**: Added `restrooms/index.html`, a portable restroom quote tool (Events and Construction, no zip lookup). Dumpster `index.html` was not changed. The restroom send posts to `RESTROOM_WEBHOOK_URL` (empty until a restroom workflow exists), not the dumpster trigger.

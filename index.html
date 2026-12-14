@@ -245,7 +245,7 @@ const ZONES = [
       { bin: "40 Yard", cp: 877, ct: 3, rp: 877, rt: 3, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
     ]
   },
-  { name: "Monarch Zone 1", miles: "N/A", service: "Outsourced", hauler: "Monarch - Larry", phone: "951-441-3619", dryRunLg: "$175", dryRunSmAdj: "-$25", multiBin3Yd: null,
+  { name: "Monarch Zone 1", miles: "N/A", service: "Outsourced", hauler: "Monarch - Larry", phone: "951-441-3619", dryRunLg: "$175", dryRunSmAdj: "-$25", multiBin3Yd: null, notes: "Monarch has NO 25 yard, 20 yard only",
     zips: ["91752","92501","92503","92504","92505","92506","92507","92508","92509","92518","92530","92532","92536","92539","92543","92544","92545","92548","92549","92551","92553","92555","92557","92562","92563","92567","92570","92571","92582","92583","92584","92585","92586","92587","92590","92591","92592","92595","92596","92860","92879","92880","92881","92882","92883"],
     pricing: [
       { bin: "3 Yard", cp: null, ct: 0.8, rp: null, rt: 0.8, days: 8, xtra: 25, over: "$16/100 Lb", disc: 0 },
@@ -254,7 +254,7 @@ const ZONES = [
       { bin: "10 Yard Clean", cp: 845, ct: 13, rp: 845, rt: 13, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
       { bin: "10 Yard", cp: 875, ct: 1, rp: 875, rt: 1, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
       { bin: "16 Yard", cp: 600, ct: 1, rp: 600, rt: 1, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
-      { bin: "25 Yard", cp: 895, ct: 2, rp: 895, rt: 2, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
+      { bin: "20 Yard", cp: 895, ct: 2, rp: 895, rt: 2, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
       { bin: "40 Yard", cp: 965, ct: 3, rp: 965, rt: 3, days: 8, xtra: 40, over: "$120/Ton", disc: 0 },
     ]
   },
@@ -411,6 +411,12 @@ function exportDocketCSV() {
       rows: [
         { size: 16, category: "16 Yard", materials: "", name: 'D - 16 Yard Dumpster', overCol: null, xtraCol: 40,
           desc: '*Dimensions: 8W x 4T x 14L* (exact size may vary) Weight Included: 1 ton Overweight Charges: $120/ton Rental period: 8 days Additional Days: $40 each RESTRICTIONS: - No more than (8) wheelbarrow of any heavy construction material such as dirt, concrete, brick, rock, etc. (This limitation does NOT mean that it will stay within the 1 ton inclusion, but that the truck can pick it up at removal) - Must be filled no more than level - No hazardous waste (ex. Chemicals, batteries, paint, fluorescent lights, oils, etc.) - No electronic waste (ex. Computers, monitors, printers, cell phones, etc.)' }
+      ]
+    },
+    "20 Yard": {
+      rows: [
+        { size: 20, category: "20 Yard", materials: "", name: 'D - 20 Yard Dumpster', overCol: 120, xtraCol: 40,
+          desc: '20 yard dumpster. *Dimensions: 8W x 6T x 15L* (exact size may vary) Weight Included: 2 tons Overweight Charges: $120/ton Rental period: 8 days Additional Days: $40 each RESTRICTIONS: - No more than (15) wheelbarrows of any heavy construction material such as dirt, concrete, brick, rock, etc. (This limitation does NOT mean that it will stay within the 2 ton inclusion, but that the truck can pick it up at removal) - Must be filled no more than level - No hazardous waste (ex. Chemicals, batteries, paint, fluorescent lights, oils, etc.) - No electronic waste (ex. Computers, monitors, printers, cell phones, etc.)' }
       ]
     },
     "25 Yard": {
